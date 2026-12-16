@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install the software OpenGL libraries MuJoCo renders with
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libopengl0
       # Prebuilt, hash-locked packages only: nothing from the dependency tree runs build code here.
       - run: uv sync --locked --no-build --no-install-project
       - run: uv run --no-sync --no-build pytest tests/ -q
