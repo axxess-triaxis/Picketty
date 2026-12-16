@@ -23,7 +23,7 @@ uv run python -m aisummit.demo --input text --instruction "pick up the cup and m
 
 ## CI
 
-CodeQL only; run the tests locally.
+`ci.yml` runs pytest on every pull request and on `master`; CodeQL also runs.
 
 ## Rules
 
